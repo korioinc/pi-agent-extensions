@@ -13,7 +13,8 @@
     "packages/pi-skill",
     "packages/pi-model-catalog",
     "packages/pi-subagents",
-    "packages/pi-project-instructions"
+    "packages/pi-project-instructions",
+    "packages/pi-openbot-t3-wait"
   ],
   "type": "module",
   "scripts": {
@@ -47,7 +48,8 @@
       "./packages/pi-skill/index.ts",
       "./packages/pi-model-catalog/index.ts",
       "./packages/pi-subagents/index.ts",
-      "./packages/pi-project-instructions/index.ts"
+      "./packages/pi-project-instructions/index.ts",
+      "./packages/pi-openbot-t3-wait/index.ts"
     ]
   }
 }
