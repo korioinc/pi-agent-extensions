@@ -13,7 +13,8 @@
     "packages/pi-skill",
     "packages/pi-model-catalog",
     "packages/pi-subagents",
-    "packages/pi-project-instructions"
+    "packages/pi-project-instructions",
+    "packages/pi-openbot-t3-wait"
   ],
   "type": "module",
   "scripts": {
@@ -28,15 +29,18 @@
     "pack:check": "npm pack --workspaces --dry-run"
   },
   "devDependencies": {
-    "@earendil-works/pi-ai": "1.6.0",
-    "@earendil-works/pi-coding-agent": "1.6.0",
-    "@earendil-works/pi-tui": "1.6.0",
+    "@earendil-works/pi-ai": "1.8.0",
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@earendil-works/pi-tui": "1.8.0",
     "@types/node": "^24.0.0",
     "@types/semver": "7.7.1",
     "oxfmt": "^0.72.0",
     "oxlint": "^1.87.0",
     "semver": "7.8.5",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "minimatch": "11.0.11"
   },
   "engines": {
     "node": ">=24"
@@ -47,7 +51,8 @@
       "./packages/pi-skill/index.ts",
       "./packages/pi-model-catalog/index.ts",
       "./packages/pi-subagents/index.ts",
-      "./packages/pi-project-instructions/index.ts"
+      "./packages/pi-project-instructions/index.ts",
+      "./packages/pi-openbot-t3-wait/index.ts"
     ]
   }
 }

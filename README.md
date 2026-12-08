@@ -4,23 +4,25 @@ A collection of [pi coding agent](https://github.com/earendil-works/pi) packages
 This repository uses npm workspaces. Each package has its own version and Git release tags.
 The repository root is marked `private: true` and is never published to npm.
 
-All packages require **stable Pi 1.6.0 or later** for security fixes. `pi-subagents` supports the 1.x line only. Upgrade the Pi host before loading these extensions; installing an extension does not update Pi.
+All packages require **stable Pi 1.6.0 or later** for security fixes. `pi-subagents` and `pi-openbot-t3-wait` support the 1.x line only. Upgrade the Pi host before loading these extensions; installing an extension does not update Pi.
 
 ## Packages
 
-| Package                                                                   | Description                                                                     |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [`@korioinc/pi-service-tier`](./packages/pi-service-tier)                 | Independent Fast and Ultrafast toggles with custom provider model matching      |
-| [`@korioinc/pi-skill`](./packages/pi-skill)                               | Inline `$skill-name` invocation with skill autocomplete and collapsible blocks  |
-| [`@korioinc/pi-model-catalog`](./packages/pi-model-catalog)               | Load custom provider model catalogs from URLs at startup and reload             |
-| [`@korioinc/pi-subagents`](./packages/pi-subagents)                       | Markdown-defined foreground subagents with selected tools and skills            |
-| [`@korioinc/pi-project-instructions`](./packages/pi-project-instructions) | Add `AGENTS.project.md` from the trusted working directory to the system prompt |
+| Package                                                                   | Description                                                                        |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [`@korioinc/pi-service-tier`](./packages/pi-service-tier)                 | Independent Fast and Ultrafast toggles with custom provider model matching         |
+| [`@korioinc/pi-skill`](./packages/pi-skill)                               | Inline `$skill-name` invocation with skill autocomplete and collapsible blocks     |
+| [`@korioinc/pi-model-catalog`](./packages/pi-model-catalog)               | Load custom provider model catalogs from URLs at startup and reload                |
+| [`@korioinc/pi-subagents`](./packages/pi-subagents)                       | Markdown-defined foreground subagents with selected tools and skills               |
+| [`@korioinc/pi-project-instructions`](./packages/pi-project-instructions) | Add `AGENTS.project.md` from the trusted working directory to the system prompt    |
+| [`@korioinc/pi-openbot-t3-wait`](./packages/pi-openbot-t3-wait)           | Wait in one call for the next T3 Code pending question or completion in OpenBot Pi |
 
 All extension packages live under `packages/`. Shared tooling and workspace configuration remain at the repository root.
 
 ```text
 packages/
   pi-model-catalog/
+  pi-openbot-t3-wait/
   pi-project-instructions/
   pi-service-tier/
   pi-skill/
@@ -38,6 +40,7 @@ pi install npm:@korioinc/pi-skill
 pi install npm:@korioinc/pi-model-catalog
 pi install npm:@korioinc/pi-subagents
 pi install npm:@korioinc/pi-project-instructions
+pi install npm:@korioinc/pi-openbot-t3-wait
 ```
 
 ## Local development
@@ -63,6 +66,9 @@ See its [README](./packages/pi-model-catalog/README.md) for `modelCatalogUrl`, d
 
 To develop the subagents extension, run `npx pi -e ./packages/pi-subagents/index.ts`.
 See its [README](./packages/pi-subagents/README.md) for agent definitions, delegation tools, and configuration.
+
+To develop the OpenBot T3 wait extension, run `OPENBOT_PI_MCP_SERVERS='[]' npx pi -e ./packages/pi-openbot-t3-wait/index.ts`.
+See its [README](./packages/pi-openbot-t3-wait/README.md) for `t3_wait_next` parameters, host gating, and behavior.
 
 ```sh
 npm run format     # Format files
@@ -107,6 +113,7 @@ For example, the initial package tags are:
 | `@korioinc/pi-model-catalog`        | `pi-model-catalog-0.1.1`        |
 | `@korioinc/pi-subagents`            | `pi-subagents-0.1.0`            |
 | `@korioinc/pi-project-instructions` | `pi-project-instructions-0.1.0` |
+| `@korioinc/pi-openbot-t3-wait`      | `pi-openbot-t3-wait-0.1.0`      |
 
 Unknown packages, mismatched versions, ambiguous tags and private packages fail validation before dependencies are installed or publishing starts. Old `v0.1.0` and `pi-subagents-v0.1.0` tags are not supported. GitHub Releases are optional and are not created by this workflow.
 

@@ -15,7 +15,7 @@ const packages = await Promise.all(
 
 test("every workspace requires the security floor for its Pi dependencies", () => {
   for (const [name, version] of Object.entries(workspace.devDependencies)) {
-    if (name.startsWith("@earendil-works/pi-")) assert.equal(version, "1.6.0", name);
+    if (name.startsWith("@earendil-works/pi-")) assert.equal(version, "1.8.0", name);
   }
   for (const { manifest } of packages) {
     assert.ok(manifest.peerDependencies[host], manifest.name);
