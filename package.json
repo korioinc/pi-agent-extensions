@@ -14,7 +14,8 @@
     "packages/pi-model-catalog",
     "packages/pi-subagents",
     "packages/pi-project-instructions",
-    "packages/pi-openbot-t3-wait"
+    "packages/pi-openbot-t3-wait",
+    "packages/pi-openbot-failover-guard"
   ],
   "type": "module",
   "scripts": {
@@ -36,11 +37,12 @@
     "@types/semver": "7.7.1",
     "oxfmt": "^0.72.0",
     "oxlint": "^1.87.0",
-    "semver": "7.8.5",
+    "semver": "7.8.6",
     "typescript": "^7.0.2"
   },
   "overrides": {
-    "minimatch": "11.0.11"
+    "minimatch": "11.0.11",
+    "semver": "$semver"
   },
   "engines": {
     "node": ">=24"
@@ -52,7 +54,8 @@
       "./packages/pi-model-catalog/index.ts",
       "./packages/pi-subagents/index.ts",
       "./packages/pi-project-instructions/index.ts",
-      "./packages/pi-openbot-t3-wait/index.ts"
+      "./packages/pi-openbot-t3-wait/index.ts",
+      "./packages/pi-openbot-failover-guard/index.ts"
     ]
   }
 }

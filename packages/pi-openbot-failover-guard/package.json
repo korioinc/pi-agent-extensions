@@ -1,0 +1,50 @@
+{
+  "name": "@korioinc/pi-openbot-failover-guard",
+  "version": "0.1.0",
+  "description": "Normalize Magpie, Codex Pooler, and proxy quota reset errors in OpenBot Pi so temporary failovers keep auto-return and cap reset holds at 6h",
+  "keywords": [
+    "codex-pooler",
+    "failover",
+    "magpie",
+    "openbot",
+    "pi",
+    "pi-package",
+    "quota"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/korioinc/pi-agent-extensions.git",
+    "directory": "packages/pi-openbot-failover-guard"
+  },
+  "files": [
+    "index.ts",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "check": "npm run typecheck && npm test",
+    "prepack": "npm run check"
+  },
+  "dependencies": {
+    "semver": "7.8.6"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.6.0 <2.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
