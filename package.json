@@ -14,7 +14,8 @@
     "packages/pi-model-catalog",
     "packages/pi-subagents",
     "packages/pi-project-instructions",
-    "packages/pi-openbot-t3-wait"
+    "packages/pi-openbot-t3-wait",
+    "packages/pi-openbot-session-affinity"
   ],
   "type": "module",
   "scripts": {
@@ -53,7 +54,8 @@
       "./packages/pi-model-catalog/index.ts",
       "./packages/pi-subagents/index.ts",
       "./packages/pi-project-instructions/index.ts",
-      "./packages/pi-openbot-t3-wait/index.ts"
+      "./packages/pi-openbot-t3-wait/index.ts",
+      "./packages/pi-openbot-session-affinity/index.ts"
     ]
   }
 }
